@@ -35,6 +35,10 @@ map.once('load', () => map.fitBounds(PAIS, {padding: PAD0(), duration: 0}));
 map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'bottom-right');
 const inset = new maplibregl.Map({container: 'inset', style: STYLE, bounds: [[-81.83, 12.45], [-81.3, 13.42]],
   interactive: false, attributionControl: false});
+// Promesas creadas junto con cada mapa: nunca se pierde el evento 'load',
+// aunque los datos lleguen antes o después (en iPhone a veces se perdía y el mapa quedaba vacío)
+const listo = m => new Promise(res => { if (m.isStyleLoaded()) res(); else m.once('load', res); });
+const MAPA_LISTO = listo(map), INSET_LISTO = listo(inset);
 
 const getJSON = p => fetch(BASE + 'data/' + p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
 
@@ -93,9 +97,8 @@ Promise.all([getJSON('dptos.json'), getJSON('especies.json'), getJSON('rios.json
     const sel = $('#sel');
     Object.entries(esp).sort((a, b) => a[1].dep.localeCompare(b[1].dep, 'es')).forEach(([c, e]) => sel.add(new Option(`${e.dep} · ${e.comun}`, c)));
   };
-  map.loaded() ? go() : map.once('load', go);
-  const goI = () => capas(inset, dp, null, null);
-  inset.loaded() ? goI() : inset.once('load', goI);
+  MAPA_LISTO.then(go);
+  INSET_LISTO.then(() => capas(inset, dp, null, null));
 }).catch(e => { $('#ctl').insertAdjacentHTML('beforeend', '<p class="note">No se pudieron cargar los datos. Recarga la página.</p>'); console.error(e); });
 
 // --- interacción ---
@@ -313,7 +316,8 @@ document.addEventListener('click', e => { const b = e.target.closest('.compartir
 $('#azar').onclick = () => {
   const todos = Object.keys(ESP), libres = todos.filter(c => !OIDOS.has(c));
   const pool = libres.length ? libres : todos;
-  elegir(pool[Math.floor(Math.random() * pool.length)], true);
+  const c = pool[Math.floor(Math.random() * pool.length)];
+  map.getSource('d') ? elegir(c, true) : MAPA_LISTO.then(() => elegir(c, true));
 };
 const quitarPista = () => $('#pista').classList.add('off');
 
