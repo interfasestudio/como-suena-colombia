@@ -1,0 +1,18 @@
+# Claves y configuración local: nunca al repositorio
+.env
+.env.*
+*.pem
+*.key
+.dev.vars
+.wrangler/
+node_modules/
+
+# Datos crudos, scripts de trabajo y respaldos (no hacen falta para el sitio)
+raw/
+*.pkl
+*.py
+*.zip
+*.bak
+*.log
+.DS_Store
+Thumbs.db

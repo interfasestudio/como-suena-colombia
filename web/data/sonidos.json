@@ -1,0 +1,297 @@
+{
+ "76": {
+  "archivo": "76.mp3",
+  "xc": "XC354179",
+  "autor": "Ross Gallardy",
+  "lugar": "RNA Arrierito Antioqueño, Anorí, Antioquia, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/354179"
+ },
+ "73": {
+  "archivo": "73.mp3",
+  "xc": "XC1089970",
+  "autor": "Carlos Delgado Jumabita",
+  "lugar": "Vía Jardín-Riosucio, Reserva Loro Orejiamarillo, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/1089970"
+ },
+ "70": {
+  "archivo": "70.mp3",
+  "xc": "XC1106847",
+  "autor": "Guilherme Melo",
+  "lugar": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/1106847"
+ },
+ "68": {
+  "archivo": "68.mp3",
+  "xc": "XC444045",
+  "autor": "Sergio A. Collazos-González",
+  "lugar": "Los Santos, Santander, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/444045"
+ },
+ "66": {
+  "archivo": "66.mp3",
+  "xc": "XC942862",
+  "autor": "Carlos Delgado Jumabita",
+  "lugar": "PNN Tatamá, Cerro Montezuma, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/942862"
+ },
+ "63": {
+  "archivo": "63.mp3",
+  "xc": "XC588715",
+  "autor": "Iván Lau",
+  "lugar": "Finca Cortaderal, Santa Rosa de Cabal, Risaralda, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/588715"
+ },
+ "86": {
+  "archivo": "86.mp3",
+  "xc": "XC1191350",
+  "autor": "Jayrson Araujo de Oliveira",
+  "lugar": "Apuí, Amazonas, Brasil",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/1191350"
+ },
+ "47": {
+  "archivo": "47.mp3",
+  "xc": "XC480134",
+  "autor": "Rolf A. de By",
+  "lugar": "Sierra Nevada de Santa Marta, Magdalena, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/480134"
+ },
+ "95": {
+  "archivo": "95.mp3",
+  "xc": "XC992981",
+  "autor": "George Vlad",
+  "lugar": "Aquidauana, Mato Grosso do Sul, Brasil",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/992981"
+ },
+ "94": {
+  "archivo": "94.mp3",
+  "xc": "XC983493",
+  "autor": "Marc Anderson",
+  "lugar": "Orellana: Mandari Panga Yasuni, south bank Río Tiputini, Ecuador",
+  "licencia": "CC BY-NC-ND 4.0",
+  "url": "https://xeno-canto.org/983493",
+  "gain": 6.7,
+  "nd": true
+ },
+ "25": {
+  "archivo": "25.mp3",
+  "xc": "XC894587",
+  "autor": "Iván Lau",
+  "lugar": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/894587"
+ },
+ "20": {
+  "archivo": "20.mp3",
+  "xc": "XC793433",
+  "autor": "Juan Alejandro Morales Betancourt",
+  "lugar": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/793433"
+ },
+ "19": {
+  "archivo": "19.mp3",
+  "xc": "XC37099",
+  "autor": "Oswaldo Cortes y Juan Pablo Lopez",
+  "lugar": "PNN Munchique, Cerro el Observatorio, Colombia",
+  "licencia": "CC BY-NC-ND 2.5",
+  "url": "https://xeno-canto.org/37099",
+  "gain": 15,
+  "nd": true
+ },
+ "17": {
+  "archivo": "17.mp3",
+  "xc": "XC528005",
+  "autor": "Jerome Fischer",
+  "lugar": "R. N. Río Blanco, Caldas, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/528005"
+ },
+ "15": {
+  "archivo": "15.mp3",
+  "xc": "XC543900",
+  "autor": "Iván Lau",
+  "lugar": "El Paujil ProAves Reserve, Santander, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/543900"
+ },
+ "11": {
+  "archivo": "11.mp3",
+  "xc": "XC468181",
+  "autor": "Jerome Fischer",
+  "lugar": "Páramo de Sumapaz, Colombia",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/468181"
+ },
+ "08": {
+  "archivo": "08.mp3",
+  "xc": "XC1173133",
+  "autor": "Guilherme Melo",
+  "lugar": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/1173133"
+ },
+ "05": {
+  "archivo": "05.mp3",
+  "xc": "XC1091930",
+  "autor": "Juan Alejandro Morales Betancourt",
+  "lugar": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "url": "https://xeno-canto.org/1091930"
+ },
+ "88": {
+  "archivo": "88.mp3",
+  "fuente": "Freesound",
+  "xc": "file0168",
+  "autor": "Pooleside",
+  "licencia": "CC BY 4.0",
+  "lugar": "Seven Mile Beach, Negril, Jamaica",
+  "url": "https://freesound.org/people/Pooleside/sounds/47179/",
+  "ambiente": "una playa del Caribe de noche"
+ },
+ "44": {
+  "archivo": "44.mp3",
+  "fuente": "Freesound",
+  "xc": "Water Waves",
+  "autor": "alegemaate",
+  "licencia": "CC0",
+  "lugar": "",
+  "url": "https://freesound.org/people/alegemaate/sounds/364694/",
+  "ambiente": "el mar"
+ },
+ "85": {
+  "archivo": "85.mp3",
+  "fuente": "Freesound",
+  "xc": "MerlothPark_crickets2",
+  "autor": "reinsamba",
+  "licencia": "CC BY 4.0",
+  "lugar": "Marloth Park, Sudáfrica",
+  "url": "https://freesound.org/people/reinsamba/sounds/58236/",
+  "ambiente": "una sabana de noche"
+ },
+ "91": {
+  "archivo": "91.mp3",
+  "fuente": "iNaturalist",
+  "xc": "observación 151783208",
+  "autor": "Amber M. King",
+  "licencia": "CC BY 4.0",
+  "lugar": "Maués, Amazonas, Brasil",
+  "url": "https://www.inaturalist.org/observations/151783208"
+ },
+ "27": {
+  "archivo": "27.mp3",
+  "fuente": "iNaturalist",
+  "xc": "observación 413335999",
+  "autor": "Juleseth",
+  "licencia": "CC BY-NC 4.0",
+  "lugar": "",
+  "url": "https://www.inaturalist.org/observations/413335999"
+ },
+ "41": {
+  "archivo": "41.mp3",
+  "fuente": "iNaturalist",
+  "xc": "observación 315929444",
+  "autor": "Ben Schweinhart",
+  "licencia": "CC BY-NC 4.0",
+  "lugar": "Colombia (ubicación oculta para proteger la especie)",
+  "url": "https://www.inaturalist.org/observations/315929444"
+ },
+ "97": {
+  "archivo": "97.mp3",
+  "xc": "XC1092129",
+  "autor": "Simon Elliott",
+  "lugar": "Parque Nacional Yasuní, Orellana, Ecuador",
+  "licencia": "CC BY-NC-ND 4.0",
+  "url": "https://xeno-canto.org/1092129",
+  "gain": -5.1,
+  "nd": true
+ },
+ "23": {
+  "archivo": "23.mp3",
+  "fuente": "Freesound",
+  "xc": "48755",
+  "autor": "imonacan",
+  "licencia": "CC BY-NC 3.0",
+  "lugar": "Manglar de Sabang, Palawan, Filipinas",
+  "url": "https://freesound.org/people/imonacan/sounds/48755/",
+  "ambiente": "un manglar tropical de noche (sapos y grillos)"
+ },
+ "50": {
+  "fuente": "Freesound",
+  "archivo": "50.mp3",
+  "xc": "751921",
+  "autor": "sirialle",
+  "licencia": "CC BY-NC 4.0",
+  "lugar": "Tambopata, Madre de Dios, Amazonía peruana",
+  "url": "https://freesound.org/people/sirialle/sounds/751921/",
+  "ambiente": "la selva amazónica al amanecer (al fondo, monos aulladores)"
+ },
+ "18": {
+  "fuente": "Freesound",
+  "archivo": "18.mp3",
+  "xc": "751921",
+  "autor": "sirialle",
+  "licencia": "CC BY-NC 4.0",
+  "lugar": "Tambopata, Madre de Dios, Amazonía peruana",
+  "url": "https://freesound.org/people/sirialle/sounds/751921/",
+  "ambiente": "la selva amazónica en la mañana"
+ },
+ "81": {
+  "fuente": "Freesound",
+  "archivo": "81.mp3",
+  "xc": "516157",
+  "autor": "pmoss2",
+  "licencia": "CC0",
+  "lugar": "Finca cerca de la selva y de un río, Ecuador",
+  "url": "https://freesound.org/people/pmoss2/sounds/516157/",
+  "ambiente": "la orilla de un río tropical de noche (ranas e insectos)"
+ },
+ "99": {
+  "fuente": "Freesound",
+  "xc": "860535",
+  "autor": "Ricardo Luiz Araujo (ricardoemfield)",
+  "licencia": "CC BY-NC 4.0",
+  "lugar": "Pantanal, Poconé, Mato Grosso, Brasil",
+  "url": "https://freesound.org/people/ricardoemfield/sounds/860535/",
+  "archivo": "99.mp3",
+  "ambiente": "una llanura inundable tropical de tarde (ranas, aves e insectos)"
+ },
+ "13": {
+  "fuente": "Freesound",
+  "xc": "860535",
+  "autor": "Ricardo Luiz Araujo (ricardoemfield)",
+  "licencia": "CC BY-NC 4.0",
+  "lugar": "Pantanal, Poconé, Mato Grosso, Brasil",
+  "url": "https://freesound.org/people/ricardoemfield/sounds/860535/",
+  "archivo": "13.mp3",
+  "ambiente": "un humedal tropical (ranas, aves e insectos)"
+ },
+ "54": {
+  "fuente": "Freesound",
+  "archivo": "54.mp3",
+  "xc": "818589",
+  "autor": "AlaskanMariner",
+  "licencia": "CC BY 4.0",
+  "lugar": "Parque Nacional Soberanía, Panamá",
+  "url": "https://freesound.org/people/AlaskanMariner/sounds/818589/",
+  "ambiente": "un bosque húmedo tropical en la mañana (al fondo, monos aulladores)"
+ },
+ "52": {
+  "archivo": "52.mp3",
+  "fuente": "xeno-canto",
+  "xc": "XC571879",
+  "autor": "Erick Nicolás Patiño Acosta",
+  "licencia": "CC BY-NC-SA 4.0",
+  "lugar": "Vereda El Páramo, Subachoque, Cundinamarca (3.100 m)",
+  "url": "https://xeno-canto.org/571879",
+  "ambiente": "el bosque altoandino con niebla (una bandada de aves de montaña)"
+ }
+}

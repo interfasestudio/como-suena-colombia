@@ -1,0 +1,9 @@
+{
+  // Solo archivos estáticos: sin "main", no se ejecuta ningún código en el servidor.
+  "name": "como-suena-colombia",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web",
+    "not_found_handling": "none"
+  }
+}

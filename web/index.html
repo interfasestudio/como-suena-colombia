@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo suena Colombia: la fauna amenazada y la norma que la protege</title>
+<meta name="description" content="Escucha a los animales en peligro de extinción de Colombia, uno por departamento, y descubre qué dice la ley para protegerlos. Un visor de Interfase Studio.">
+<link rel="canonical" href="https://como-suena-colombia.interfasestudio.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Interfase Studio">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Cómo suena Colombia · Animales en peligro de extinción">
+<meta property="og:description" content="Escucha a los animales en peligro de extinción de Colombia, uno por departamento, y descubre qué dice la ley para protegerlos. Un visor de Interfase Studio.">
+<meta property="og:url" content="https://como-suena-colombia.interfasestudio.workers.dev/">
+<meta property="og:image" content="https://como-suena-colombia.interfasestudio.workers.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mapa de Colombia con sus departamentos coloreados según qué tan amenazado está el animal elegido en cada uno">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cómo suena Colombia · Animales en peligro de extinción">
+<meta name="twitter:description" content="Escucha a los animales en peligro de extinción de Colombia, uno por departamento, y descubre qué dice la ley para protegerlos. Un visor de Interfase Studio.">
+<meta name="twitter:image" content="https://como-suena-colombia.interfasestudio.workers.dev/og.jpg">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; child-src blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6b3a'/%3E%3Cpath d='M8 16h2M12 11v10M16 7v18M20 11v10M24 14v4' stroke='%23fbfaf4' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400;font-display:swap;src:url(fonts/schibsted-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:600;font-display:swap;src:url(fonts/schibsted-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted Grotesk";font-weight:700;font-display:swap;src:url(fonts/schibsted-grotesk-latin-700-normal.woff2) format("woff2")}
+/* VOICE: cercano y claro; invita a escuchar y a pensar qué perderíamos
+   IDEA: el país como un mapa de voces que se pueden apagar; el color dice qué tan cerca está cada especie de desaparecer
+   COLOUR and TYPE: papel crema y verde bosque; rojo-naranja-ocre para amenaza; verde para lo protegido; azul solo para agua (mar y ríos)
+   LAYOUT: mapa a pantalla completa con mar y países vecinos; panel a la izquierda; ficha a la derecha (abajo en celular) */
+:root{--bg:#f4f1e6;--panel:#fbfaf4;--ink:#1d2a20;--mute:#5f6b5f;--line:#ddd7c4;--acento:#2f6b3a;--tinte:#e8efdd;
+--cr:#b8372d;--en:#d9772a;--vu:#e0b03a;--ap:#3d8b4a;--agua:#4f93bf;--mar:#b9d7e5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--mar);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow:hidden}
+#map{position:absolute;inset:0}
+.card{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px #2a3a2a26;z-index:2}
+#ctl{top:14px;left:14px;width:360px;max-height:calc(100% - 28px);overflow:auto;padding:20px}
+.kick{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--acento);text-transform:uppercase}
+h1{font-size:28px;line-height:1.05;margin:6px 0 4px;text-wrap:balance}
+.sub{font-size:17px;font-weight:600;line-height:1.25;color:var(--cr);margin:0 0 10px;text-wrap:balance}
+h2{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:22px 0 8px}
+p{margin:0 0 10px}
+.lead{color:var(--ink)}
+.refl{background:var(--tinte);border-left:4px solid var(--acento);border-radius:8px;padding:12px 14px;margin:12px 0}
+.refl p{margin:0;font-size:14px}
+.refl .big{font-size:26px;font-weight:700;color:var(--acento);line-height:1}
+.stats{display:flex;gap:18px;margin-bottom:8px}.stats div{font-size:12px;color:var(--mute)}
+.prog{margin:12px 0 4px;font-size:13px;color:var(--mute)}.prog b{color:var(--ink)}
+.pbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;width:0;background:var(--acento);transition:width .4s}
+.leg{display:grid;gap:4px}
+.leg button,.capa{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);background:none;border:1px solid transparent;border-radius:10px;padding:7px 8px;cursor:pointer}
+.leg button:hover,.leg button[aria-pressed=true]{border-color:var(--line);background:#fff}
+.sw{width:18px;height:18px;border-radius:4px;flex:none}
+.leg small,.capa small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.capas{display:grid;gap:6px}
+.capa{align-items:flex-start;border-color:var(--line);background:#fff}
+.capa input{accent-color:var(--acento);width:18px;height:18px;margin:2px 0 0;flex:none}
+.capa strong{display:block;font-size:14px}
+.capa .sw{margin-top:1px}
+select{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.foot{font-size:12px;color:var(--mute);margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--ink)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:14px}
+dl{margin:8px 0 0;font-size:13px}dt{font-weight:600}dd{margin:0 0 8px;color:var(--mute)}
+#fi{top:14px;right:14px;width:400px;max-height:calc(100% - 28px);overflow:auto;padding:0;display:none}
+#fi.on{display:block}
+.fh{padding:20px 20px 16px;border-bottom:1px solid var(--line);position:relative}
+.foto{margin:-20px -20px 14px;position:relative}.foto img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line);border-radius:14px 14px 0 0}.foto figcaption{padding:6px 20px 0;font-size:11px;color:var(--mute);line-height:1.4}.foto figcaption a{color:inherit}@media(max-width:700px){.foto img{aspect-ratio:2/1}}
+.fh .x{z-index:2;background:rgba(20,30,20,.55);color:#fff;border-color:rgba(255,255,255,.35)}
+.x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:17px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+.dep{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-right:40px}
+.fh h3{font-size:28px;line-height:1.05;margin:6px 0 2px}
+.sci{font-style:italic;color:var(--mute)}
+.tag{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;color:#1f5f86;background:#e3f0f7;border-radius:12px;padding:3px 10px}
+.play{display:flex;align-items:center;gap:12px;margin-top:14px;width:100%;font:inherit;font-weight:600;color:#fff;background:var(--acento);border:0;border-radius:28px;padding:10px 18px 10px 10px;cursor:pointer}
+.play i{display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:#fff;color:var(--acento);font-style:normal}
+.play[disabled]{background:var(--line);color:var(--mute);cursor:default}.play[disabled] i{background:var(--panel);color:var(--mute)}
+.bars{display:flex;gap:3px;align-items:end;height:18px;margin-left:auto}.bars b{width:3px;background:#fff;border-radius:2px;height:4px}
+.playing .bars b{animation:bb .8s ease-in-out infinite alternate}.playing .bars b:nth-child(2){animation-delay:.2s}.playing .bars b:nth-child(3){animation-delay:.4s}.playing .bars b:nth-child(4){animation-delay:.1s}
+@keyframes bb{to{height:18px}}
+.cred{font-size:12px;color:var(--mute);margin-top:6px}
+.eco{font-size:14px;font-style:italic;color:var(--ink);margin:10px 0 0;padding-left:10px;border-left:3px solid var(--line)}
+.sec{padding:16px 20px;border-bottom:1px solid var(--line)}
+.sec h4{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.cat{display:flex;gap:12px;align-items:center}
+.sema{display:flex;gap:4px}.sema span{width:14px;height:34px;border-radius:4px;background:var(--line)}
+.cat strong{display:block;font-size:19px;line-height:1.15}
+.tec{display:block;font-size:12px;color:var(--acento);font-weight:600;margin-top:2px}
+.ley{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ley li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.ley li::before{content:"";width:10px;height:10px;margin:7px 0 0 4px;border-radius:50%;background:var(--acento)}
+.pct{display:flex;align-items:baseline;gap:10px}.pct b{font-size:30px;color:var(--ap)}
+.cmp{position:relative;height:10px;border-radius:5px;background:var(--line);margin:10px 0 4px}.cmp i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--ap)}
+.cmp u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.cmpl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:10px}
+.aps{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}.aps small{display:block;color:var(--mute);font-size:12px}
+.btn{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:7px 14px;cursor:pointer;margin-top:10px}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.tu{background:var(--tinte)}
+.tu ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px}
+#inset{position:absolute;left:390px;bottom:18px;width:150px;height:150px;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:2;background:var(--mar)}
+#inset span{position:absolute;left:8px;top:6px;font-size:11px;color:var(--ink);z-index:3;pointer-events:none}
+#tip{position:absolute;pointer-events:none;z-index:3;background:#fbfaf4f2;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;display:none;white-space:nowrap;box-shadow:0 4px 14px #0002}
+#tip b{display:block}
+.maplibregl-ctrl-attrib{font-size:11px}
+.mas{display:none;width:100%}
+#pista{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:9px 16px;border-radius:20px;box-shadow:0 6px 18px #0003;pointer-events:none;animation:pulso 2.2s ease-in-out infinite;white-space:nowrap}
+#pista.off{display:none}
+@keyframes pulso{50%{transform:translateX(-50%) translateY(-5px)}}
+.azar{margin:4px 0 10px}
+.share-card{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.share-card p{font-size:13px;color:var(--mute);margin:2px 0 8px}
+.share-card .play{margin-top:0}
+.redes-sh{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.redes-sh a,.redes a{font-size:12px;font-weight:600;padding:5px 11px;border-radius:14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--bg)}
+.redes-sh a:hover,.redes a:hover{border-color:var(--ink)}
+.redes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.copiado{font-size:12px;color:var(--acento);margin-left:6px}
+.cplink{display:flex;gap:8px;margin:12px 0}.cplink input{flex:1;font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.redes-sh.grande a{font-size:14px;padding:8px 14px}
+.modal{position:fixed;inset:0;z-index:10;background:#1d2a2099;display:grid;place-items:center;padding:16px}.modal[hidden]{display:none}
+.mbox{background:var(--panel);color:var(--ink);border-radius:14px;max-width:600px;width:100%;max-height:calc(100% - 32px);overflow:auto;padding:24px;box-shadow:0 12px 40px #0004}
+.mbox h2{font-size:22px;margin:4px 0 8px;line-height:1.15;color:var(--ink);text-transform:none;letter-spacing:0}
+.msub{font-size:13px;color:var(--mute)}
+.av{padding-left:20px;margin:8px 0 0;font-size:14px;line-height:1.5}.av li{margin-bottom:8px}
+details .av{font-size:13px}
+details p{font-size:13px}
+.alc{font-size:14px;background:var(--tinte);border-radius:8px;padding:10px 12px;margin:10px 0}
+.mfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+.mfoot .btn{margin-top:0}
+.cta{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--acento);color:#fff;cursor:pointer}
+.firma{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.fm-tag{font-size:11px;color:var(--mute);letter-spacing:.04em}.fm-name{font-size:18px;font-weight:700;line-height:1.2}
+.fm-by{font-size:13px;color:var(--mute)}.fm-mail{font-size:13px;margin-top:2px}
+.fm-pide{font-size:13px;color:var(--mute);margin:10px 0 0}
+.firma.mini{margin:0;padding:0;border:0}.firma.mini .fm-name{font-size:15px}
+.lnk{font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;cursor:pointer}
+.sub2{margin:4px 0 10px}#autores{font-size:12px;color:var(--mute);margin-top:6px}#autores p{margin:0 0 4px;font-size:12px}
+@media (max-width:760px){
+  #pista{top:12px;bottom:auto;left:auto;right:12px;transform:none;animation:none;font-size:13px;padding:8px 12px;white-space:normal;max-width:170px;text-align:center}
+  #ctl{top:auto;bottom:0;left:0;right:0;width:auto;max-height:62%;border-radius:14px 14px 0 0;padding:14px 16px}
+  #ctl .lead,#ctl .refl{display:none}
+  .mas{display:block}
+  body.fon #ctl{display:none}
+  #extra{display:none}#ctl.abierto #extra{display:block}
+  #fi{top:auto;bottom:0;left:0;right:0;width:auto;max-height:58%;border-radius:14px 14px 0 0;z-index:4}
+  #inset{left:10px;top:10px;bottom:auto;width:110px;height:110px}
+  h1{font-size:22px}
+  .sub{font-size:15px;margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div id="map" role="region" aria-label="Mapa de Colombia por departamentos"></div>
+<div id="inset" title="San Andrés, Providencia y Santa Catalina"><span>San Andrés y Providencia</span></div>
+<div id="tip"></div>
+
+<aside id="ctl" class="card">
+  <div class="kick">Interfase Studio</div>
+  <h1>Cómo suena Colombia</h1>
+  <p class="sub">Animales en peligro de extinción, uno por departamento</p>
+  <p class="lead">Toca un departamento en el mapa, escucha al animal que podría desaparecer de ahí y descubre qué dice la ley para protegerlo.</p>
+  <div class="refl">
+    <div class="stats">
+      <div><span class="big">2.104</span><br>especies amenazadas</div>
+      <div><span class="big">760</span><br>son animales</div>
+    </div>
+    <p>Detrás de cada número hay un sonido que podría dejar de oírse. Este mapa reúne 33 de esas voces, una por departamento.</p>
+    <p class="note" style="margin-top:6px">Lista oficial: Resolución 0126 de 2024, Ministerio de Ambiente.</p>
+  </div>
+
+  <label for="sel" class="sr" style="position:absolute;left:-9999px">Elegir departamento</label>
+  <button class="play azar" id="azar" type="button"><i>▶</i>Escuchar una especie al azar</button>
+  <select id="sel"><option value="">O elige un departamento…</option></select>
+  <div class="prog">Voces escuchadas: <b id="nOid">0</b> de 33<div class="pbar"><i id="bOid"></i></div></div>
+
+  <button class="btn mas" id="mas" aria-expanded="false">Ver leyenda, capas y fuentes</button>
+  <div id="extra">
+  <h2>¿Qué tan cerca está de desaparecer?</h2>
+  <div class="leg" id="leg">
+    <button data-c="CR" aria-pressed="false"><span class="sw" style="background:var(--cr)"></span><span>Podría desaparecer muy pronto<small>En peligro crítico (CR)</small></span></button>
+    <button data-c="EN" aria-pressed="false"><span class="sw" style="background:var(--en)"></span><span>Está en peligro<small>En peligro (EN)</small></span></button>
+    <button data-c="VU" aria-pressed="false"><span class="sw" style="background:var(--vu)"></span><span>Podría estar en peligro si nada cambia<small>Vulnerable (VU)</small></span></button>
+  </div>
+
+  <h2>El agua la une al territorio</h2>
+  <div class="capas">
+    <label class="capa"><input type="checkbox" id="tAG"><span class="sw" style="background:var(--agua)"></span><span><strong>Especies que dependen del agua</strong><small>10 de las 33 viven en ríos, humedales, costas o en el mar. Lo que pasa río arriba las alcanza.</small></span></label>
+    <label class="capa"><input type="checkbox" id="tR" checked><span class="sw" style="background:var(--agua);opacity:.7"></span><span><strong>Ríos principales</strong><small>Conectan las montañas con la selva, los llanos y el mar.</small></span></label>
+  </div>
+
+  <h2>¿Qué la protege?</h2>
+  <div class="capas">
+    <label class="capa"><input type="checkbox" id="tAP"><span class="sw" style="background:#3d8b4a88;border:1.5px solid #2f6b3a"></span><span><strong>Áreas protegidas</strong><small>Territorios que la ley reserva para la naturaleza. Cubren cerca del 17 % de la tierra del país. ¿Alcanza?</small></span></label>
+    <label class="capa"><input type="checkbox" id="tCAR"><span class="sw" style="background:none;border:2px dashed #3b3a2e"></span><span><strong>Autoridades ambientales (CAR)</strong><small>Cada región tiene una: vigila, da permisos y recibe denuncias. Activa la capa para ver a cuál le corresponde cada zona.</small></span></label>
+  </div>
+
+  <details>
+    <summary>¿Qué significan estos términos?</summary>
+    <dl>
+      <dt>Especie amenazada</dt><dd>La que el Ministerio de Ambiente pone en la lista oficial por estar en riesgo de desaparecer. Tiene tres niveles: vulnerable, en peligro y en peligro crítico.</dd>
+      <dt>Área protegida</dt><dd>Un territorio que la ley reserva para conservar la naturaleza: parques nacionales, reservas, distritos de manejo, entre otros. Todas se inscriben en el RUNAP (Registro Único Nacional de Áreas Protegidas).</dd>
+      <dt>Autoridad ambiental (CAR)</dt><dd>La entidad que cuida los recursos naturales en cada región, da permisos y recibe denuncias. Las creó la Ley 99 de 1993.</dd>
+      <dt>Caza ilegal y tráfico de fauna</dt><dd>Delitos del Código Penal (artículos 328A y 328B, Ley 2111 de 2021): cazar, vender, comprar o sacar del país fauna silvestre sin permiso.</dd>
+    </dl>
+  </details>
+
+  <div class="share-card">
+    <strong>¿Quieres que esto llegue a más personas?</strong>
+    <p>Comparte el visor: lo que no se conoce, no se cuida.</p>
+    <button class="play compartir" type="button"><i>↗</i>Compartir el visor</button>
+    <div class="redes-sh"></div>
+  </div>
+
+  <details>
+    <summary>Acerca del proyecto</summary>
+    <p class="alc"><b>Proyecto pedagógico, independiente y sin fines comerciales.</b> Su propósito es acercar a cualquier persona a las especies amenazadas de Colombia y a las normas que las protegen, a través de su sonido.</p>
+    <p>El visor reúne en un solo lugar información pública que suele estar dispersa: la lista oficial de especies amenazadas, las áreas protegidas, las autoridades ambientales y grabaciones reales de la fauna. Está pensado para estudiantes, docentes, comunidades y cualquier persona curiosa.</p>
+    <p>No tiene publicidad, no cobra por su uso y no vende datos.</p>
+    <p>¿Encontraste un error, eres autor de un sonido o una foto y quieres corregir el crédito o pedir que se retire, o quieres proponer otra especie? Escribe a <span class="mail"></span> o por nuestras redes.</p>
+  </details>
+  <details>
+    <summary>Método: cómo se hizo</summary>
+    <p><b>1. La lista.</b> Se partió de la lista oficial de especies silvestres amenazadas de la Resolución 0126 de 2024 del Ministerio de Ambiente (publicada por SiB Colombia), filtrada a fauna. La categoría de cada especie (CR, EN o VU) es la de esa resolución.</p>
+    <p><b>2. Una especie por departamento.</b> Es una selección editorial, no un símbolo oficial. Se eligió una especie de la lista que (a) vive en el departamento según fuentes públicas, (b) es reconocible para el público y (c) tiene grabaciones o fotos con licencia libre. Cada ficha cita en «¿Por qué aquí?» el documento que respalda su presencia; en cuatro casos de especies de distribución muy amplia (delfín rosado, jaguar, danta amazónica y tití del Caquetá) no se encontró un documento puntual para citar. No hubo revisión de un biólogo.</p>
+    <p><b>3. El color del mapa</b> es la categoría de la especie elegida en ese departamento. No mide qué tan amenazada está la naturaleza del departamento ni cuántas especies amenazadas tiene.</p>
+    <p><b>4. Los sonidos.</b> 22 son grabaciones del propio animal (xeno-canto e iNaturalist). Para 11 especies sin grabación libre se usó un sonido de ambiente real de un ecosistema parecido al que habitan, a veces grabado en otro país; la ficha lo dice siempre («Escuchar dónde vive») e indica dónde se grabó. Los sonidos se recortaron a unos 25 segundos, se igualó su volumen y en algunos se filtró ruido eléctrico o de viento. Los de licencia «sin obras derivadas» (ND) se usan completos, sin editar, solo convertidos a MP3; su volumen se ajusta al reproducirlos, sin modificar el archivo.</p>
+    <p><b>5. Las fotos.</b> Observaciones de iNaturalist con «grado investigación» y licencia Creative Commons, de animales en libertad (se descartaron fotos que parecían de cautiverio). Varias se tomaron en otro departamento o país; la ficha indica el lugar. Se redujeron y se recortaron. La del paramero de Munchique es una ilustración propia, porque no hay fotos libres de esa especie.</p>
+    <p><b>6. Áreas protegidas.</b> Polígonos del RUNAP cruzados con los límites de cada departamento (sistema de referencia oficial MAGNA-SIRGAS, EPSG:9377). El porcentaje es un cálculo propio y aproximado de superficie terrestre; el «promedio del país» (17,3 %) es el promedio ponderado por área de esos valores. Pueden diferir de las cifras oficiales, que incluyen áreas marinas.</p>
+    <p><b>7. Autoridades ambientales.</b> Jurisdicciones publicadas en el SIAC. La autoridad que aparece en la ficha es la que corresponde al departamento.</p>
+    <p><b>8. Especies que dependen del agua.</b> Clasificación editorial según el hábitat descrito en cada ficha (río, humedal, costa o mar).</p>
+    <p><b>9. La parte legal</b> resume en lenguaje sencillo la Resolución 0126 de 2024, los artículos 328A y 328B del Código Penal (modificados por la Ley 2111 de 2021) y la Ley 99 de 1993. Es una simplificación.</p>
+    <p><b>10. Ubicaciones.</b> El visor no muestra dónde se encontró cada animal, para no facilitar la caza o el tráfico.</p>
+  </details>
+  <details>
+    <summary>Aviso legal</summary>
+    <ul class="av">
+      <li><b>Usa datos reales de fuentes oficiales, pero el visor no es una publicación oficial.</b> Es un proyecto pedagógico e informativo: no es un concepto técnico, científico ni jurídico, y no reemplaza la información del Ministerio de Ambiente, Parques Nacionales Naturales, el Instituto Humboldt, las corporaciones autónomas regionales u otra autoridad competente.</li>
+      <li><b>Es independiente.</b> No está afiliado, avalado ni patrocinado por el Ministerio de Ambiente, Parques Nacionales Naturales, el DANE, el SiB Colombia, el Instituto Humboldt, el Centro Nacional de Memoria Histórica, xeno-canto, iNaturalist ni Freesound.</li>
+      <li><b>La especie de cada departamento es una selección editorial</b> y no un emblema oficial. El color del departamento muestra la categoría de esa especie, no el estado ambiental del departamento.</li>
+      <li><b>La información legal está simplificada</b> y no es asesoría jurídica. Para trámites, permisos o denuncias, acude a la autoridad ambiental o a la Policía.</li>
+      <li><b>Los datos pueden tener errores o estar desactualizados.</b> Se consultaron en diciembre de 2026; la lista oficial y las áreas protegidas cambian con nuevas normas. No se garantiza su exactitud, integridad ni vigencia.</li>
+      <li><b>Algunos sonidos y fotos no son del departamento</b> ni, en el caso de los ambientes, de la especie: cada ficha lo indica.</li>
+      <li><b>Contenido de terceros.</b> Los sonidos y las fotos pertenecen a sus autores y se usan según sus licencias Creative Commons, con crédito y enlace en cada ficha. Si eres autor y quieres corregir el crédito o que se retire tu obra, escribe a <span class="mail"></span> y se atenderá a la brevedad.</li>
+      <li><b>El uso de esta información es responsabilidad de quien la consulta.</b> El autor no responde por decisiones tomadas con base en este visor.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Términos de uso</summary>
+    <ol class="av">
+      <li><b>Aceptación.</b> Al usar este visor aceptas estos términos y el aviso legal. Si no estás de acuerdo, no lo uses.</li>
+      <li><b>Uso permitido.</b> Puedes consultarlo, enlazarlo, citarlo y compartir capturas con fines educativos, periodísticos, de investigación o personales, indicando la fuente: «Cómo suena Colombia, Interfase Studio».</li>
+      <li><b>Sonidos y fotos.</b> No son de Interfase Studio. Si quieres reutilizar alguno, hazlo según la licencia de su autor (enlace en cada ficha). Muchas son «no comerciales» (NC): no se pueden usar con fines comerciales.</li>
+      <li><b>Uso no permitido.</b> Presentar esta información como oficial; usar el contenido de terceros con fines comerciales o sin crédito; descargar el contenido de forma masiva; intentar alterar, sobrecargar o afectar el funcionamiento del sitio.</li>
+      <li><b>Propiedad.</b> El diseño, los textos, la ilustración y el código son de Interfase Studio. Los datos y obras de origen pertenecen a sus autores y entidades, y se usan bajo sus licencias. La marca Interfase Studio no puede usarse para sugerir respaldo sin autorización.</li>
+      <li><b>Sin garantía.</b> El visor se ofrece «tal cual», gratis, sin garantía de exactitud, disponibilidad ni continuidad. Puede cambiar, actualizarse o retirarse en cualquier momento sin previo aviso.</li>
+      <li><b>Ley aplicable.</b> Estos términos se rigen por las leyes de la República de Colombia.</li>
+    </ol>
+  </details>
+  <details>
+    <summary>Privacidad</summary>
+    <ul class="av">
+      <li><b>No recolectamos datos personales.</b> El visor no pide registro, no tiene formularios ni usa cookies, analítica, publicidad ni herramientas de seguimiento.</li>
+      <li><b>Lo único que se guarda,</b> en tu propio navegador, es una marca de que ya leíste el aviso de entrada y de que ya viste el mensaje de reflexión, para no repetírtelos. No sale de tu dispositivo y puedes borrarla limpiando los datos del sitio. El contador de voces escuchadas no se guarda.</li>
+      <li><b>Todo se carga desde este mismo sitio:</b> mapas, sonidos, fotos y tipografías. El visor no llama a servidores de terceros mientras lo usas.</li>
+      <li><b>Al compartir,</b> tu dispositivo abre la aplicación que elijas (WhatsApp, Facebook, X, LinkedIn u otra) y aplican sus políticas. El visor no sabe si compartiste ni con quién.</li>
+      <li><b>El servicio de alojamiento</b> de la página puede registrar datos técnicos de la conexión (como la dirección IP) por razones de seguridad y funcionamiento, según sus propias políticas.</li>
+      <li><b>Si nos escribes al correo,</b> usaremos tu dirección y tu mensaje solo para responderte, no los compartiremos y puedes pedir en cualquier momento que los borremos. Puedes ejercer tus derechos de conocer, actualizar, rectificar y suprimir tus datos (Ley 1581 de 2012) escribiendo al mismo correo.</li>
+      <li><b>Enlaces externos:</b> los créditos, fuentes y redes sociales solo abren esos sitios cuando haces clic; al visitarlos aplican sus propias políticas.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>Fuentes, licencias y créditos</summary>
+    <p><b>Especies y categorías.</b> Ministerio de Ambiente y Desarrollo Sostenible (2024), <a href="https://doi.org/10.15472/frowz3" target="_blank" rel="noopener">Lista de especies silvestres amenazadas, Resolución 0126 de 2024</a>, publicada por SiB Colombia, con la licencia indicada en ese registro.</p>
+    <p><b>Departamentos.</b> DANE, Marco Geoestadístico Nacional (MGN) 2025, usado citando la fuente según las condiciones del DANE.</p>
+    <p><b>Áreas protegidas.</b> Parques Nacionales Naturales de Colombia, Registro Único Nacional de Áreas Protegidas (RUNAP), licencia CC BY-SA 4.0. La capa del visor está simplificada y recortada; se comparte bajo la misma licencia CC BY-SA 4.0.</p>
+    <p><b>Autoridades ambientales.</b> Ministerio de Ambiente, Sistema de Información Ambiental de Colombia (SIAC), 2026.</p>
+    <p><b>Ríos.</b> Centro Nacional de Memoria Histórica, licencia CC BY 4.0; simplificados para el visor.</p>
+    <p><b>Países vecinos y mar.</b> Natural Earth (dominio público), vía el paquete world-atlas (licencia ISC).</p>
+    <p><b>Fuentes de «¿Por qué aquí?».</b> Artículos científicos, fichas Ramsar, BirdLife International y documentos de instituciones públicas, enlazados en cada ficha.</p>
+    <p><b>Sonidos.</b> xeno-canto, iNaturalist y Freesound. Cada ficha indica autor, número de grabación, licencia, enlace y lugar de grabación. Licencias usadas: CC0, CC BY 4.0, CC BY-NC 3.0 y 4.0, CC BY-NC-SA 4.0 y CC BY-NC-ND 4.0. Cambios realizados: recorte, ajuste de volumen y, en algunos, filtrado de ruido. Las versiones editadas de sonidos con licencia «compartir igual» (SA) se comparten bajo esa misma licencia. Los de licencia ND no se editaron.</p>
+    <p><b>Fotos.</b> iNaturalist. Cada ficha indica autor, licencia, enlace a la observación y lugar. Licencias usadas: CC BY 4.0 y CC BY-NC 4.0. Cambios realizados: reducción de tamaño y recorte.</p>
+    <details class="sub2"><summary>Lista completa de autores</summary><div id="autores"></div></details>
+    <p><b>Software.</b> MapLibre GL JS (licencia BSD-3), tipografías Noto Sans y Schibsted Grotesk (SIL Open Font License), alojadas en el propio sitio.</p>
+    <p><b>Contenido propio.</b> Los textos, la ilustración y los datos derivados pueden reutilizarse sin fines comerciales citando a Interfase Studio y a las fuentes originales (CC BY-NC 4.0), salvo las capas derivadas del RUNAP, que mantienen la licencia CC BY-SA 4.0.</p>
+    <p><b>Autoría.</b> Luis Alejandro Fraile Arce, Interfase Studio. Proyecto independiente. Contacto: <span class="mail"></span>.</p>
+  </details>
+
+  <p class="foot"><strong>Aviso.</strong> Proyecto pedagógico con datos oficiales; no es una publicación del Estado. La especie de cada departamento es una selección editorial. <button class="lnk" id="avver" type="button">Leer el aviso completo</button></p>
+  <div class="firma">
+    <div class="fm-tag">Un proyecto de</div>
+    <div class="fm-name">Interfase Studio</div>
+    <div class="fm-by">Luis Alejandro Fraile Arce · Arquitectura, urbanismo y tecnología</div>
+    <div class="fm-mail"><span class="mail"></span></div>
+    <p class="fm-pide">¿Quieres proponer otra especie u otro tipo de visor? Escríbenos o síguenos:</p>
+    <div class="redes"><a href="https://www.instagram.com/interfase_studio/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.youtube.com/@InterfaseStudio" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.tiktok.com/@interfasestudio" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.linkedin.com/in/luis-alejandro-fraile-arce/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+  </div>
+  </div>
+</aside>
+
+<article id="fi" class="card" aria-live="polite"></article>
+<div id="pista" aria-hidden="true">Toca un departamento para escucharlo</div>
+<div id="aviso" class="modal" role="dialog" aria-modal="true" aria-labelledby="avt" hidden>
+  <div class="mbox">
+    <h2 id="avt">Antes de escuchar</h2>
+    <p class="msub">Léelo una vez: explica qué es y qué no es este visor.</p>
+    <p class="alc"><b>Proyecto pedagógico, independiente y sin fines comerciales.</b> Muestra una especie amenazada por departamento, con su sonido y lo que dice la ley para protegerla, según la lista oficial de la Resolución 0126 de 2024 del Ministerio de Ambiente.</p>
+    <ul class="av">
+      <li><b>Los datos son reales y vienen de fuentes oficiales</b> (Ministerio de Ambiente, Parques Nacionales, DANE), pero este visor no es una publicación del Estado ni un concepto técnico o jurídico. No reemplaza a las autoridades ambientales.</li>
+      <li><b>La especie de cada departamento es una selección editorial,</b> no un emblema oficial. El color muestra la categoría de esa especie, no el estado ambiental del departamento.</li>
+      <li><b>Cuando no hay grabación libre del animal,</b> suena el ambiente de un lugar parecido a donde vive, a veces grabado en otro país. La ficha siempre lo dice.</li>
+      <li><b>Los sonidos y las fotos son de sus autores</b> y se usan con sus licencias, con crédito en cada ficha.</li>
+      <li><b>Los datos pueden tener errores o estar desactualizados.</b> Se consultaron en diciembre de 2026.</li>
+      <li>El visor no recolecta datos personales ni usa cookies.</li>
+    </ul>
+    <div class="mfoot"><div class="firma mini"><div class="fm-tag">Un proyecto de</div><div class="fm-name">Interfase Studio</div><div class="fm-by">Luis Alejandro Fraile Arce</div></div>
+    <button id="avok" class="cta" type="button">Entiendo, ver el mapa</button></div>
+  </div>
+</div>
+<div id="shm" class="modal" role="dialog" aria-modal="true" aria-labelledby="sht" hidden>
+  <div class="mbox">
+    <h2 id="sht">Comparte el visor</h2>
+    <p class="msub">Lo que no se conoce, no se cuida.</p>
+    <div class="cplink"><input id="shurl" readonly aria-label="Enlace del visor"><button class="cta" id="shcp" type="button">Copiar</button></div>
+    <div class="redes-sh grande"></div>
+    <div class="mfoot"><button class="btn" id="shmas" type="button" hidden>Más opciones…</button><button class="btn" id="shok" type="button">Cerrar</button></div>
+  </div>
+</div>
+<div id="refl" class="modal" role="dialog" aria-modal="true" aria-labelledby="rft" hidden>
+  <div class="mbox">
+    <div class="kick">Llevas 5 voces</div>
+    <h2 id="rft">Cinco lugares de Colombia que suenan distinto</h2>
+    <p>Todas las especies que escuchaste están en la lista oficial de especies amenazadas. Si desaparecen, estos sonidos solo existirían en grabaciones.</p>
+    <p>La pregunta no es solo qué perderíamos, sino qué estamos dispuestos a cambiar para que sigan sonando.</p>
+    <p class="msub">Quizá alguien que conoces no sabe que estas especies existen.</p>
+    <div class="mfoot"><button class="cta compartir" type="button">Compartir el visor</button><button class="btn" id="rfok" type="button">Seguir escuchando</button></div>
+  </div>
+</div>
+<audio id="au" preload="none"></audio>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
